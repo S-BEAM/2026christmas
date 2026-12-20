@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산타의 금고</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102f28;color:#fff6e5;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 40px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;border-bottom:1px solid #dcc6b9;padding-bottom:12px}h1{font-size:clamp(36px,8vw,56px);margin:12px 0 0;letter-spacing:-.07em}p{margin:4px 0 16px}[hidden]{display:none!important}body{background:radial-gradient(ellipse at top,#205844,transparent 80%),#0b2520;min-height:100vh}header{color:#efd399;border-color:#cfa96670}main{position:relative;z-index:1}button,a{cursor:pointer;border:none;font:inherit;font-weight:700;color:inherit;background:none;border-radius:9px;touch-action:manipulation}button:hover:not(:disabled),a:hover{filter:brightness(1.12);box-shadow:0 0 0 1px #dfb879}button:disabled{opacity:.36;cursor:default}input{width:70px;vertical-align:middle;accent-color:#ecc684}h1{text-align:center;font-size:clamp(32px,6vw,44px)}p{text-align:center;font-size:14px;color:#e8d9bb}#dialogueText{background:#fff6e5;color:#702233;border-radius:16px;padding:9px 12px;text-align:center;font-size:14px;font-weight:650;margin:0 auto 12px;width:fit-content}.game-layout{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px}nav{display:grid;justify-items:center;gap:6px;padding:9px 3px;background:#fff9f1;border:1px solid #e8d5ca;border-radius:16px}
+nav button{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;padding:0;background:#f3e4db;color:#3e2427;font-size:17px;line-height:1}
+nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#ab3040;box-shadow:inset 0 0 0 2px #daa95f}
+.red{background:linear-gradient(#ab3040,#81172a);color:#fff6df;border:1px solid #daa95f}figure{margin:0;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;border:2px solid #dab977;background:#731627}figure img{width:100%;height:100%;object-fit:cover}figcaption{position:absolute;bottom:10px;left:12px;background:#102f28eb;color:#ffe3ad;border-radius:20px;padding:5px 12px;font-size:12px}.panel{margin-top:12px;padding:16px;background:#fff6e5;color:#203c32;border-radius:16px;border:2px solid #dbba7b}.flex{display:flex;align-items:center;justify-content:space-between;gap:6px}#tries{font-size:13px;color:#942438}#slots{display:flex;gap:8px}#slots b{width:40px;line-height:44px;background:#153e33;color:#ffe3ac;text-align:center;border-radius:8px;font-size:24px}#keys,#memo{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}#keys button,#memo button,.light{background:#f2e4cb;border:1px solid #dbc5a1;padding:0;line-height:40px;font-size:18px}.flex button,a{padding:10px;flex:1;text-align:center;line-height:22px;font-size:15px}#memo button{line-height:32px;font-size:14px}#memo .no{background:#942438;color:white;text-decoration:line-through}#memo .yes{background:#176045;color:white}small,details{font-size:13px}summary{cursor:pointer;font-weight:bold}hr{border:none;border-top:1px solid #dbc5a1;margin:12px 0}#log{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}#log div{background:#f5ebda;padding:6px;text-align:center;font: bold 14px monospace;border-radius:6px}#log b{color:#972339}#notice{font-size:13px;color:#92223a;text-align:center}#notice:not(:empty){margin-top:9px}#snow{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden}#snow i{position:absolute;top:-44px;display:block;animation:fall linear infinite;color:#f1fbff}
+#snow svg{width:100%;display:block;animation:sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(calc(100vh + 90px))}}
+@keyframes sway{from{transform:translateX(-1vw) rotate(-30deg)}to{transform:translateX(1vw) rotate(60deg)}}
+@media(max-width:640px){main{padding:14px 12px}.game-layout{display:block}nav{grid-template-columns:repeat(9,34px);justify-content:safe space-evenly;gap:clamp(2px,calc(12.5vw - 42.25px),6px);padding:6px 3px;overflow-x:auto;margin-bottom:10px;scrollbar-width:thin}#keys{grid-template-columns:repeat(5,1fr)}#memo{gap:2px}#slots b{width:32px;line-height:38px}p{margin-bottom:10px}#log div{font-size:12px}header{letter-spacing:0}}@media(prefers-reduced-motion:reduce){#snow{display:none}}footer{display:flex;align-items:baseline;justify-content:center;gap:5px 10px;flex-wrap:wrap;margin-top:22px;padding-top:15px;border-top:1px solid #cfa96670;font-size:12px;color:#efd399;text-align:center}footer a{flex:0 1 auto;min-width:0;padding:0;color:#e8d9bb;font:inherit;overflow-wrap:anywhere;text-underline-offset:3px}
+</style>
+<div id="snow" aria-hidden="true"></div><main>
+<header><span>12.25 · CHRISTMAS</span><div class="sound-controls">
+  <button id="bgm-toggle" type="button">♫ 재생</button>
+  <input id="bgm-volume" type="range" min="0" max="100" value="30" aria-label="브금 볼륨">
+</div></header>
+<p id="bgm-status" role="status" hidden style="text-align:right;font-size:.8rem;"></p>
+<h1>산타의 금고</h1>
+<p>들키기 전에 세 자리 암호를 풀고 선물을 훔쳐라!</p>
+<div class="dialogue-slot"><div id="dialogueBubble"><div id="dialogueText" role="status" hidden></div></div></div>
+<div class="game-layout">
+<div class="rail-column"><nav id="characterPicker" aria-label="캐릭터 선택"></nav></div>
+<div class="game-content">
+<figure id="scene">
+<img id="art" alt=""><figcaption id="tag"></figcaption></figure>
+<section class="panel" id="gamePanel" hidden>
+<div class="flex"><strong id="title">비밀번호</strong><div id="slots"></div><b id="tries"></b></div>
+<div id="play"><div id="keys"></div><div class="flex"><button class="light" id="erase">⌫ 지우기</button><button class="red" id="check">잠금 해제</button></div></div>
+<div id="finish" hidden class="flex"><button id="retry" class="red">다시 도전</button><button id="save" class="light">이미지 저장</button></div>
+<div id="notice" role="status"></div><hr>
+<details><summary>게임 방법 · 4회 이내 대성공</summary>0부터 9까지 서로 다른 숫자 세 개를 입력해. 첫 자리도 0 가능! 숫자와 자리가 맞으면 S, 숫자만 맞으면 B, 모두 틀리면 OUT이야. 4회 안에 맞히면 리본 트랩 발동, 5~10회에 맞히면 선물 획득, 10번 틀리면 발각돼. 캐릭터를 바꾸면 새 판이 시작돼.</details><hr>
+<strong>숫자 메모</strong> <small> · 미확인 → 🔴 제외 → 🟢 확정</small><div id="memo"></div>
+<strong>시도 기록</strong> <small> · S 자리 일치　B 숫자만 일치</small><div id="log" aria-live="polite"></div>
+</section></div></div><footer><strong>♫ Music by Janevo</strong><a href="https://janevo.itch.io/christmas-music-pack" target="_blank" rel="noopener noreferrer">https://janevo.itch.io/christmas-music-pack</a></footer></main>
+<audio id="music" src="https://img.baat9.com/EVENT/12_25/12%20-%20Powder%20Day%20(Christmas%20Kids).wav" loop preload="none"></audio>
+<script>
+const $=id=>document.getElementById(id)
+// 각 행의 빈 문자열 3개에 기본(실패), 성공, 대성공 이미지 주소를 순서대로 입력
+const cast=[
+ ['압그룬트','','','','들켰군.','선물은 챙겼다. 철수하지.','…이 매듭부터 풀어.'],
+ ['톡신','','','','아, 한 번만 봐주라.','이거 열어봐도 돼?','잠깐, 얘 점점 조이는데?'],
+ ['어비스','','','','발소리를 놓쳤네.','조용히. 아직 멀리 안 갔어.','…가위 있어?'],
+ ['캐스크','','','','어쩐지 너무 조용하더라.','묵직한데? 뭐가 들었지?','하하, 선물이 나였나 봐.'],
+ ['슬릿','','','','딱 한 자리였는데.','챙겼어. 가자.','사진 찍으면 가만 안 둬.'],
+ ['아네모네','','','','앗, 눈이 마주쳤어.','우리, 이따 같이 풀어 보자!','…나까지 포장될 줄은 몰랐는데.'],
+ ['트리거','','','','뛰어!','봤지? 이 정도는 쉽다니까.','야, 웃지 말고 좀 풀어 봐!'],
+ ['라엘','','','','…네가 해봐.','자, 받아.','이런 취미가 있을 줄은 몰랐는데.'],
+ ['바엘','','','','쯧, 귀찮게 됐군.','하나 더 가져갈까?','내가 묶이는 건 또 처음이군.']
+]
+const codes=Array.from({length:1000},(_,i)=>String(i).padStart(3,'0')).filter(x=>new Set(x).size===3)
+function draw(){
+ const v=new Uint32Array(1),limit=2**32-2**32%codes.length
+ do{crypto.getRandomValues(v)}while(v[0]>=limit)
+ return codes[v[0]%codes.length]
+}
+const opening={
+ 압그룬트:'내가 망을 보지. 자네는 금고를 맡게.',
+ 톡신:'산타한테도 비밀로 할 거지? 나한테도 하나 줘.',
+ 어비스:'쉿. 방금 위층에서 발소리 들렸어.',
+ 캐스크:'딱 열 번이네. 이 정도면 튜토리얼이지.',
+ 슬릿:'…저 빨간 리본, 아까부터 움직이는데.',
+ 아네모네:'저기, 맨 위에 노란 꽃 달린 거! 저게 갖고 싶어.',
+ 트리거:'세 자리? 그냥 쏴서 열면 안 돼?',
+ 라엘:'…내가 왜 망까지 봐줘야 하는데.',
+ 바엘:'들키면? 글쎄, 산타도 묶어 두지 뭐.'
+}
+const promptText='함께 선물을 훔칠 인물을 골라주세요!'
+let who=-1,answer,guess='',count=0,done=false,state=0,preview
+function button(parent,label,action){
+ const el=document.createElement('button');el.textContent=label;el.onclick=action;$(parent).append(el);return el
+}
+const icons=['🐙','✳️','⚛️','🎮','🕸️','🌼','⚠️','🌕','🌑']
+cast.forEach(([name],i)=>{
+ const el=button('characterPicker',icons[i],()=>{if(i!==who)start(i)})
+ el.title=name
+ el.setAttribute('aria-label',name)
+})
+for(const n of '1234567890'){
+ button('keys',n,()=>add(n))
+ const m=button('memo',n,()=>{m.className=({'':'no',no:'yes',yes:''})[m.className]})
+}
+function card(){
+ const selecting=who<0
+ const name=selecting?promptText:cast[who][0],url=selecting?'':cast[who][state+1]
+ $('tag').hidden=selecting
+ $('tag').textContent=name+' · '+['잠금 해제 중','선물 획득','리본 트랩'][state]
+ if(done&&!state)$('tag').textContent=name+' · 발각!'
+ const scene=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1920" height="1080">
+ <defs><radialGradient id="g"><stop stop-color="#b63543"/><stop offset="1" stop-color="#621022"/></radialGradient><pattern id="dots" width="82" height="82" patternUnits="userSpaceOnUse"><path d="M41 35l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z" fill="#fce0a4"/><circle r="2" fill="white"/></pattern></defs>
+ <rect width="960" height="540" fill="url(#g)"/><rect width="960" height="540" fill="url(#dots)" opacity=".5"/><rect x="15" y="15" width="930" height="510" rx="20" fill="none" stroke="#edc988" stroke-width="2"/>
+ ${[0,1].map(i=>`<g transform="translate(${i*960},0) scale(${i?-1:1},1)"><path d="M0 0H350Q190 50 0 225" fill="#0e342b"/>${Array.from({length:12},(_,j)=>`<path transform="translate(${j*26} ${152-j*16}) rotate(-30)" d="M-50 0L20 -75 0 -9 70 17 0 9Z" fill="${j%2?'#18543f':'#247053'}"/>`).join('')}<path d="M113 0V175M221 0V95" stroke="#ffd595" stroke-width="3"/><circle cx="113" cy="199" r="31" fill="#d49a48"/><circle cx="221" cy="111" r="20" fill="#fcdfa3"/><circle cx="103" cy="186" r="8" fill="#fff4d2"/></g>`).join('')}
+ <text x="480" y="85" fill="#ffe5ac" text-anchor="middle" font-size="23" letter-spacing="7" font-family="Georgia">${selecting?'MERRY CHRISTMAS':'CHRISTMAS • 0'+(who+1)}</text>
+ <ellipse cx="480" cy="385" rx="164" ry="15" fill="#410b19" opacity=".5"/>
+ <rect x="367" y="235" width="226" height="145" rx="10" fill="#175241"/><rect x="457" y="245" width="46" height="135" fill="#e8b059"/>
+ <g transform="${state===1?'rotate(-14 365 210) translate(0 -28)':''}"><rect x="350" y="207" width="260" height="52" rx="8" fill="#26765c"/><path d="M480 208C287 201 416 56 480 208C544 56 673 201 480 208" fill="none" stroke="#ffcf74" stroke-width="22"/><rect x="454" y="201" width="52" height="58" rx="6" fill="#ffdb86"/></g>
+ ${state===2?'<path d="M0 344Q145 60 480 315T960 246M0 216Q139 515 480 302T960 320" stroke="#ffcc66" stroke-width="26" fill="none"/>':''}
+ <text x="480" y="463" text-anchor="middle" font-family="sans-serif" font-size="${selecting?42:40}" font-weight="bold" fill="#fff0cc">${name}${['',' · 성공',' · 대성공'][state]}</text></svg>`
+ preview='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene)
+ const art=$('art');art.onerror=()=>{art.onerror=null;art.src=preview;$('notice').textContent='이미지를 불러오지 못해 임시 카드를 표시해.'};art.src=url||preview;art.alt=selecting?promptText:$('tag').textContent
+}
+function start(i){
+ who=i;answer=draw();guess='';count=state=0;done=false
+ Array.from($('characterPicker').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ for(const el of $('memo').children)el.className=''
+ $('gamePanel').hidden=false
+ $('dialogueText').hidden=false
+ $('dialogueText').textContent=cast[i][0]+' · '+opening[cast[i][0]]
+ $('log').replaceChildren();$('notice').textContent='';$('title').textContent='비밀번호'
+ $('play').hidden=false;$('finish').hidden=true;card();render()
+}
+function render(){
+ $('slots').innerHTML=[...(done?answer:guess.padEnd(3,'·'))].map(n=>'<b>'+n+'</b>').join('')
+ $('tries').textContent=done?count+'회 시도':'남은 기회 '+(10-count)
+ for(const b of $('keys').children)b.disabled=guess.includes(b.textContent)||guess.length===3
+ $('check').disabled=guess.length!==3;$('erase').disabled=!guess
+}
+function add(n){if(who>=0&&!done&&guess.length<3&&!guess.includes(n)){guess+=n;render()}}
+$('erase').onclick=()=>{guess=guess.slice(0,-1);render()}
+function submit(){
+ if(done||guess.length!==3)return
+ const s=[...guess].filter((n,i)=>answer[i]===n).length,b=[...guess].filter(n=>answer.includes(n)).length-s
+ count++
+ const row=document.createElement('div');row.innerHTML=String(count).padStart(2,'0')+' · '+guess+' <b>'+(s+b?s+'S '+b+'B':'OUT')+'</b>';$('log').prepend(row)
+ guess=''
+ if(s===3||count===10){
+ done=true;state=s===3?(count<=4?2:1):0
+ $('title').textContent=['실패','성공','대성공'][state]
+ $('dialogueText').textContent=cast[who][0]+' · '+cast[who][state+4]
+ $('play').hidden=true;$('finish').hidden=false;$('notice').textContent=['들켰어! 정답은 '+answer,'선물을 훔쳤어!','트랩 발동! 리본에 꽁꽁 묶였어!'][state];card()
+ if(state===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<42;i++){
+ let e=document.createElement('span');e.textContent=i%6?'✦':'🎀';e.style.cssText='position:fixed;top:35%;left:50%;pointer-events:none;z-index:5;color:gold;font-size:24px';document.body.append(e)
+ e.animate([{transform:'scale(0)'},{transform:'translate('+ (Math.random()*110-55)+'vw,'+(Math.random()*110-45)+'vh) rotate(220deg)',opacity:0}],1400).onfinish=()=>e.remove()
+ }
+ }
+ render()
+}
+$('check').onclick=submit;$('retry').onclick=()=>start(who)
+document.addEventListener('keydown',e=>{
+ if(who<0||e.ctrlKey||e.metaKey||e.altKey||done||e.repeat)return
+ if(/^\d$/.test(e.key))add(e.key)
+ if(e.key==='Backspace')$('erase').click()
+ if(e.key==='Enter'&&guess.length===3){e.preventDefault();submit()}
+})
+$('save').onclick=async()=>{
+ const art=$('art'),url=art.src,name=cast[who][0]+'_'+$('title').textContent
+ try{
+ let blob,ext='png'
+ if(url===preview){
+ await art.decode();const c=document.createElement('canvas');c.width=1920;c.height=1080;c.getContext('2d').drawImage(art,0,0,c.width,c.height);blob=await new Promise(ok=>c.toBlob(ok))
+ }else{const r=await fetch(url);if(!r.ok)throw Error();blob=await r.blob();ext=blob.type.split('/')[1]||'png'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{const a=document.createElement('a');a.target='_blank';a.href=url;a.textContent='원본을 열어 직접 저장하기';$('notice').replaceChildren(a)}
+}
+const music=$('music');music.volume=.3
+$('bgm-volume').oninput=e=>music.volume=e.target.value/100
+$('bgm-toggle').onclick=async()=>{try{if(music.paused)await music.play();else music.pause();$('bgm-toggle').textContent=music.paused?'♫ 재생':'Ⅱ 정지'}catch{$('bgm-toggle').textContent='음원 연결 실패'}}
+const branches=Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+')" d="M0 0V-21M-6 -15L0 -10L6 -15M-4 -20L0 -16L4 -20"/>').join('')
+// 하나의 세로 구역 안에서 세 눈송이가 간격을 유지하며 낙하
+for(let col=0;col<16;col++){
+ const period=24+Math.random()*18,phase=Math.random()
+ for(let j=0;j<3;j++){
+  const e=document.createElement('i'),size=18+Math.random()*18
+  const x=(col+.25+Math.random()*.5)*100/16
+  e.style.cssText='left:calc('+x+'% - '+size/2+'px);width:'+size+'px;animation-duration:'+period+'s;animation-delay:-'+(phase+j/3)*period+'s;opacity:'+(.26+Math.random()*.42)
+  e.innerHTML='<svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s">'+branches+'</svg>'
+  $('snow').append(e)
+ }
+}
+for(const el of $('characterPicker').children)el.setAttribute('aria-pressed','false')
+card()
+</script></html>
