@@ -4,14 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>산타의 금고</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#102f28;color:#fff6e5;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 40px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;border-bottom:1px solid #dcc6b9;padding-bottom:12px}h1{font-size:clamp(36px,8vw,56px);margin:12px 0 0;letter-spacing:-.07em}p{margin:4px 0 16px}[hidden]{display:none!important}body{background:radial-gradient(ellipse at top,#205844,transparent 80%),#0b2520;min-height:100vh}header{color:#efd399;border-color:#cfa96670}main{position:relative;z-index:1}button,a{cursor:pointer;border:none;font:inherit;font-weight:700;color:inherit;background:none;border-radius:9px;touch-action:manipulation}button:hover:not(:disabled),a:hover{filter:brightness(1.12);box-shadow:0 0 0 1px #dfb879}button:disabled{opacity:.36;cursor:default}input{width:70px;vertical-align:middle;accent-color:#ecc684}h1{text-align:center;font-size:clamp(32px,6vw,44px)}p{text-align:center;font-size:14px;color:#e8d9bb}#dialogueText{background:#fff6e5;color:#702233;border-radius:16px;padding:9px 12px;text-align:center;font-size:14px;font-weight:650;margin:0 auto 12px;width:fit-content}.game-layout{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px}nav{display:grid;justify-items:center;gap:6px;padding:9px 3px;background:#fff9f1;border:1px solid #e8d5ca;border-radius:16px}
+*{box-sizing:border-box}body{margin:0;background:#270809;color:#fff6e5;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 40px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;border-bottom:1px solid #dcc6b9;padding-bottom:12px}p{margin:4px 0 16px}[hidden]{display:none!important}body{background:radial-gradient(ellipse farthest-corner at 50% 42%,#661718 0%,#501012 47%,#270809 100%),#270809;min-height:100vh}header{color:#efd399;border-color:#cfa96670}main{position:relative;z-index:1}button,a{cursor:pointer;border:none;font:inherit;font-weight:700;color:inherit;background:none;border-radius:9px;touch-action:manipulation}button:hover:not(:disabled),a:hover{filter:brightness(1.12);box-shadow:0 0 0 1px #dfb879}button:disabled{opacity:.36;cursor:default}input{width:70px;vertical-align:middle;accent-color:#ecc684}h1{display:flex;align-items:center;justify-content:center;gap:.31em;margin:22px 0 18px;font-size:clamp(28px,8.4vw,52px);line-height:1}
+h1 span{display:block;width:4.72em;min-width:0}
+h1 span svg{display:block;width:100%;height:auto}
+h1>svg{width:1.22em;height:.87em;flex-shrink:0}
+h1>svg:last-child{transform:scaleX(-1)}
+
+p{text-align:center;font-size:14px;color:#e8d9bb}#dialogueText{background:#fff6e5;color:#702233;border-radius:18px;padding:9px 18px;text-align:center;font-size:14px;font-weight:650;margin:0 auto 16px;width:fit-content;max-width:100%;word-break:keep-all;text-wrap:balance;border:1px solid #edca85;box-shadow:0 3px 8px #071d1833}.game-layout{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px}nav{display:grid;justify-items:center;gap:6px;padding:9px 3px;background:#fff9f1;border:1px solid #e8d5ca;border-radius:16px}
 nav button{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;padding:0;background:#f3e4db;color:#3e2427;font-size:17px;line-height:1}
 nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#ab3040;box-shadow:inset 0 0 0 2px #daa95f}
-.red{background:linear-gradient(#ab3040,#81172a);color:#fff6df;border:1px solid #daa95f}figure{margin:0;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;border:2px solid #dab977;background:#731627}figure img{width:100%;height:100%;object-fit:cover}figcaption{position:absolute;bottom:10px;left:12px;background:#102f28eb;color:#ffe3ad;border-radius:20px;padding:5px 12px;font-size:12px}.panel{margin-top:12px;padding:16px;background:#fff6e5;color:#203c32;border-radius:16px;border:2px solid #dbba7b}.flex{display:flex;align-items:center;justify-content:space-between;gap:6px}#tries{font-size:13px;color:#942438}#slots{display:flex;gap:8px}#slots b{width:40px;line-height:44px;background:#153e33;color:#ffe3ac;text-align:center;border-radius:8px;font-size:24px}#keys,#memo{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}#keys button,#memo button,.light{background:#f2e4cb;border:1px solid #dbc5a1;padding:0;line-height:40px;font-size:18px}.flex button,a{padding:10px;flex:1;text-align:center;line-height:22px;font-size:15px}#memo button{line-height:32px;font-size:14px}#memo .no{background:#942438;color:white;text-decoration:line-through}#memo .yes{background:#176045;color:white}small,details{font-size:13px}summary{cursor:pointer;font-weight:bold}hr{border:none;border-top:1px solid #dbc5a1;margin:12px 0}#log{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}#log div{background:#f5ebda;padding:6px;text-align:center;font: bold 14px monospace;border-radius:6px}#log b{color:#972339}#notice{font-size:13px;color:#92223a;text-align:center}#notice:not(:empty){margin-top:9px}#snow{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden}#snow i{position:absolute;top:-44px;display:block;animation:fall linear infinite;color:#f1fbff}
+.red{background:linear-gradient(#ab3040,#81172a);color:#fff6df;border:1px solid #daa95f}figure{margin:0;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;border:2px solid #d9b878;background:#1b191a}figure img{width:100%;height:100%;object-fit:cover}figcaption{position:absolute;bottom:10px;left:12px;background:#102f28eb;color:#ffe3ad;border-radius:20px;padding:5px 12px;font-size:12px}.panel{margin-top:12px;padding:16px;background:#fff6e5;color:#203c32;border-radius:16px;border:2px solid #dbba7b}.flex{display:flex;align-items:center;justify-content:space-between;gap:6px}#tries{font-size:13px;color:#942438}#slots{display:flex;gap:8px}#slots b{width:40px;line-height:44px;background:#153e33;color:#ffe3ac;text-align:center;border-radius:8px;font-size:24px}#keys,#memo{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}#keys button,#memo button,.light{background:#f2e4cb;border:1px solid #dbc5a1;padding:0;line-height:40px;font-size:18px}.flex button,a{padding:10px;flex:1;text-align:center;line-height:22px;font-size:15px}#memo button{line-height:32px;font-size:14px}#memo .no{background:#942438;color:white;text-decoration:line-through}#memo .yes{background:#176045;color:white}small,details{font-size:13px}summary{cursor:pointer;font-weight:bold}hr{border:none;border-top:1px solid #dbc5a1;margin:12px 0}#log{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}#log div{background:#f5ebda;padding:6px;text-align:center;font: bold 14px monospace;border-radius:6px}#log b{color:#972339}#notice{font-size:13px;color:#92223a;text-align:center}#notice:not(:empty){margin-top:9px}#snow{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden}#snow i{position:absolute;top:-44px;display:block;animation:fall linear infinite;color:#fff1da}
 #snow svg{width:100%;display:block;animation:sway ease-in-out infinite alternate}
 @keyframes fall{to{transform:translateY(calc(100vh + 90px))}}
 @keyframes sway{from{transform:translateX(-1vw) rotate(-30deg)}to{transform:translateX(1vw) rotate(60deg)}}
 @media(max-width:640px){main{padding:14px 12px}.game-layout{display:block}nav{grid-template-columns:repeat(9,34px);justify-content:safe space-evenly;gap:clamp(2px,calc(12.5vw - 42.25px),6px);padding:6px 3px;overflow-x:auto;margin-bottom:10px;scrollbar-width:thin}#keys{grid-template-columns:repeat(5,1fr)}#memo{gap:2px}#slots b{width:32px;line-height:38px}p{margin-bottom:10px}#log div{font-size:12px}header{letter-spacing:0}}@media(prefers-reduced-motion:reduce){#snow{display:none}}footer{display:flex;align-items:baseline;justify-content:center;gap:5px 10px;flex-wrap:wrap;margin-top:22px;padding-top:15px;border-top:1px solid #cfa96670;font-size:12px;color:#efd399;text-align:center}footer a{flex:0 1 auto;min-width:0;padding:0;color:#e8d9bb;font:inherit;overflow-wrap:anywhere;text-underline-offset:3px}
+#finish{margin-top:14px}
+details ol{margin:10px 0 0;padding-left:1.7em;line-height:1.7;word-break:keep-all}
+details li+li{margin-top:4px}
 </style>
 <div id="snow" aria-hidden="true"></div><main>
 <header><span>12.25 · CHRISTMAS</span><div class="sound-controls">
@@ -19,9 +28,16 @@ nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#ab3040
   <input id="bgm-volume" type="range" min="0" max="100" value="30" aria-label="브금 볼륨">
 </div></header>
 <p id="bgm-status" role="status" hidden style="text-align:right;font-size:.8rem;"></p>
-<h1>산타의 금고</h1>
-<p>들키기 전에 세 자리 암호를 풀고 선물을 훔쳐라!</p>
-<div class="dialogue-slot"><div id="dialogueBubble"><div id="dialogueText" role="status" hidden></div></div></div>
+<h1 aria-label="산타의 금고"><svg viewBox="0 0 80 56" aria-hidden="true" focusable="false">
+<path d="M63 35Q51 21 49 6Q43 13 34 9Q38 18 29 20Q42 30 63 35M59 37Q41 31 13 39Q24 42 22 51Q33 45 39 53Q44 44 59 37" fill="#388261" stroke="#e5be75" stroke-width="1.5"/>
+<path d="M43 18L62 36 31 43" fill="none" stroke="#ffdc93" stroke-width="1.4"/>
+<g fill="#bf3042" stroke="#ffbb83" stroke-width="1.2"><circle cx="59" cy="29" r="6"/><circle cx="54" cy="39" r="6"/><circle cx="66" cy="39" r="6"/></g>
+<path fill="#ffe6a1" d="M15 6Q16 18 24 19Q16 20 15 32Q14 20 6 19Q14 18 15 6M70 7L72 12 77 14 72 15 70 21 68 15 63 14 68 12Z"/></svg><span><svg aria-hidden="true" viewBox="0 0 5660 1040" fill="#fff4dc"><path transform="translate(0 880) scale(1 -1)" d="M929 454C936 454 944 456 948 459C955 464 961 477 960 495C960 503 954 509 946 512C928 516 887 518 858 517L826 498L755 495V755L758 807C758 817 755 824 746 827C717 839 655 852 619 853C611 853 609 851 608 848L600 824C635 812 667 794 684 773V320C684 274 686 188 690 148H732C746 198 755 276 755 345V451ZM299 7C299 -48 322 -71 387 -71L809 -69C815 -69 819 -68 822 -64C827 -59 833 -47 833 -29C833 -21 827 -16 820 -15C801 -10 756 -7 726 -7L694 -25C637 -28 460 -29 397 -28C379 -28 372 -20 372 -2V133L373 178C373 189 369 195 359 197C334 203 277 206 244 206C238 206 234 204 233 200L228 178C255 172 283 161 299 149ZM473 431 338 543C365 588 385 634 398 679C399 684 400 692 400 700C400 708 396 715 388 719C368 732 315 753 280 759C274 760 271 759 269 756L257 735C282 721 306 699 315 680C278 548 174 395 34 275C30 272 30 269 33 266L43 255C47 253 49 253 54 255C162 326 250 412 312 502L518 318C525 311 535 303 541 303C553 299 569 307 574 319C576 326 574 335 567 347C557 365 534 396 516 416Z"/><path transform="translate(1090 880) scale(1 -1)" d="M690 -108H732C746 -51 755 43 755 101V381L929 384C936 384 944 386 948 389C955 394 961 407 960 425C960 432 954 439 946 441C928 445 887 447 858 446L826 427L755 424V754L758 807C758 817 755 824 746 827C717 839 654 852 618 853C610 853 608 851 607 848L599 824C635 812 667 794 684 773V282C548 243 339 215 213 212C200 212 196 217 196 229V406L493 420C499 420 504 421 507 424C512 428 517 441 517 456C517 463 512 468 503 469C484 472 448 474 422 474L393 459C358 455 248 451 196 449V470V619L512 629C517 629 523 631 525 634C530 639 534 652 534 668C534 675 530 680 522 681C502 685 463 687 438 687L411 672C377 669 243 664 197 663C169 669 102 673 72 673C66 673 63 671 62 668L57 645C83 639 108 629 123 616V244C123 224 125 208 128 198C138 168 160 148 194 148C203 148 214 148 226 150C355 160 543 195 684 242V76C684 32 687 -66 690 -108Z"/><path transform="translate(2180 880) scale(1 -1)" d="M580 531C580 642 486 724 360 724C234 724 140 642 140 531C140 421 234 339 360 339C486 339 580 421 580 531ZM506 531C506 447 443 393 360 393C278 393 214 447 214 531C214 617 278 671 360 671C443 671 506 617 506 531ZM748 -108H789C804 -51 813 43 813 101V754L816 807C816 817 812 824 803 827C775 839 712 852 675 853C668 853 665 851 664 848L657 824C692 812 724 794 742 773V244C595 217 306 191 155 188C121 188 79 190 44 197L38 184C36 180 37 177 41 174C68 152 106 129 141 115C159 122 200 131 219 133C355 140 614 174 742 205V76C742 32 744 -66 748 -108Z"/><path transform="translate(3570 880) scale(1 -1)" d="M771 718 785 750C787 756 787 760 783 763C775 770 751 783 740 788C735 790 728 790 723 788L689 771C622 768 322 763 271 764C242 764 202 767 171 773L165 760C163 756 164 753 169 750C192 731 224 713 255 702C278 710 320 718 343 719C389 722 607 725 687 724C685 647 672 527 652 442C475 438 189 435 144 436C113 436 66 440 33 446L26 432C25 429 26 425 29 423C54 403 91 382 127 370C151 378 202 388 227 390C280 393 738 399 808 398C838 398 897 396 924 393C933 398 945 413 945 430C945 438 939 444 932 446C909 454 856 460 820 461L784 446L699 443C732 524 762 637 771 718ZM735 196 746 230C747 235 747 239 744 241C735 247 714 258 702 263C697 265 691 265 686 263L654 248C577 244 407 242 329 242C300 247 247 252 217 252C211 252 209 251 208 248L203 228C223 220 243 208 253 197L270 -40C271 -57 275 -75 280 -87H320C326 -79 330 -72 331 -61L727 -57C733 -51 739 -38 739 -25C739 -20 737 -15 732 -13L712 -4C723 60 732 134 735 196ZM330 196C431 199 555 201 659 200L655 -5L636 -10C567 -14 421 -17 334 -16Z"/><path transform="translate(4660 880) scale(1 -1)" d="M820 142 784 127C750 125 616 122 478 120L481 378L486 420C486 428 483 433 475 436C450 444 393 452 362 452C354 452 352 450 351 448L345 425C370 417 395 404 409 391L411 119L144 117C113 117 66 121 33 127L26 113C25 110 26 106 29 104C54 84 91 63 127 51C151 59 202 69 227 71C280 74 738 80 808 79C838 79 897 77 924 74C933 79 945 94 945 111C945 119 939 125 932 127C909 135 856 141 820 142ZM676 241 697 237C702 237 707 239 709 244C751 368 785 550 787 669L802 702C804 707 804 711 799 715C790 722 768 736 756 742C751 744 744 744 739 742L703 724C625 721 300 716 245 716C218 716 178 719 148 725L141 713C139 709 140 706 145 702C167 684 201 664 231 653C255 661 301 669 327 670C378 673 616 677 704 677C704 559 692 379 671 253C670 245 672 242 676 241Z"/></svg></span><svg viewBox="0 0 80 56" aria-hidden="true" focusable="false">
+<path d="M63 35Q51 21 49 6Q43 13 34 9Q38 18 29 20Q42 30 63 35M59 37Q41 31 13 39Q24 42 22 51Q33 45 39 53Q44 44 59 37" fill="#388261" stroke="#e5be75" stroke-width="1.5"/>
+<path d="M43 18L62 36 31 43" fill="none" stroke="#ffdc93" stroke-width="1.4"/>
+<g fill="#bf3042" stroke="#ffbb83" stroke-width="1.2"><circle cx="59" cy="29" r="6"/><circle cx="54" cy="39" r="6"/><circle cx="66" cy="39" r="6"/></g>
+<path fill="#ffe6a1" d="M15 6Q16 18 24 19Q16 20 15 32Q14 20 6 19Q14 18 15 6M70 7L72 12 77 14 72 15 70 21 68 15 63 14 68 12Z"/></svg></h1>
+<div class="dialogue-slot"><div id="dialogueBubble"><div id="dialogueText" role="status" aria-atomic="true">들키기 전에 세 자리 암호를 풀고 선물을 훔쳐라!</div></div></div>
 <div class="game-layout">
 <div class="rail-column"><nav id="characterPicker" aria-label="캐릭터 선택"></nav></div>
 <div class="game-content">
@@ -30,26 +46,37 @@ nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#ab3040
 <section class="panel" id="gamePanel" hidden>
 <div class="flex"><strong id="title">비밀번호</strong><div id="slots"></div><b id="tries"></b></div>
 <div id="play"><div id="keys"></div><div class="flex"><button class="light" id="erase">⌫ 지우기</button><button class="red" id="check">잠금 해제</button></div></div>
-<div id="finish" hidden class="flex"><button id="retry" class="red">다시 도전</button><button id="save" class="light">이미지 저장</button></div>
+<div id="finish" hidden class="flex"><button id="retry" class="red">다시 도전</button><a id="save" class="light" target="_blank" rel="noopener noreferrer" style="text-decoration:none">원본 이미지 저장</a></div>
 <div id="notice" role="status"></div><hr>
-<details><summary>게임 방법 · 4회 이내 대성공</summary>0부터 9까지 서로 다른 숫자 세 개를 입력해. 첫 자리도 0 가능! 숫자와 자리가 맞으면 S, 숫자만 맞으면 B, 모두 틀리면 OUT이야. 4회 안에 맞히면 리본 트랩 발동, 5~10회에 맞히면 선물 획득, 10번 틀리면 발각돼. 캐릭터를 바꾸면 새 판이 시작돼.</details><hr>
+<details><summary>게임 방법 · 6회 이내 대성공</summary>
+<ol>
+<li>0부터 9까지 서로 다른 숫자 3개를 입력합니다.</li>
+<li>첫자리 0도 가능해요!</li>
+<li>숫자+올바른 위치=S｜<wbr>숫자만 맞았을 시=B｜<wbr>해당되는 게 없을 시=OUT</li>
+</ol></details><hr>
 <strong>숫자 메모</strong> <small> · 미확인 → 🔴 제외 → 🟢 확정</small><div id="memo"></div>
 <strong>시도 기록</strong> <small> · S 자리 일치　B 숫자만 일치</small><div id="log" aria-live="polite"></div>
 </section></div></div><footer><strong>♫ Music by Janevo</strong><a href="https://janevo.itch.io/christmas-music-pack" target="_blank" rel="noopener noreferrer">https://janevo.itch.io/christmas-music-pack</a></footer></main>
 <audio id="music" src="https://img.baat9.com/EVENT/12_25/12%20-%20Powder%20Day%20(Christmas%20Kids).wav" loop preload="auto"></audio>
 <script>
 const $=id=>document.getElementById(id)
-// 각 행의 빈 문자열 3개에 기본(실패), 성공, 대성공 이미지 주소를 순서대로 입력
+// 인물 번호에 기본·성공·대성공 번호를 결합. 화면은 두 자리, 원본은 한 자리.
+const imageRoot='https://img.baat9.com/EVENT/12_25/'
+const imageIds={압그룬트:'01',톡신:'02',어비스:'03',캐스크:'04',슬릿:'05',아네모네:'06',트리거:'07',라엘:'08',바엘:'09'}
+const imageURL=(name,result,original=false)=>{
+ const suffix=String(result+1).repeat(original?1:2)
+ return imageRoot+imageIds[name]+'_'+suffix+'.png'
+}
 const cast=[
- ['압그룬트','','','','들켰군.','선물은 챙겼다. 철수하지.','…이 매듭부터 풀어.'],
- ['톡신','','','','아, 한 번만 봐주라.','이거 열어봐도 돼?','잠깐, 얘 점점 조이는데?'],
- ['어비스','','','','발소리를 놓쳤네.','조용히. 아직 멀리 안 갔어.','…가위 있어?'],
- ['캐스크','','','','어쩐지 너무 조용하더라.','묵직한데? 뭐가 들었지?','하하, 선물이 나였나 봐.'],
- ['슬릿','','','','딱 한 자리였는데.','챙겼어. 가자.','사진 찍으면 가만 안 둬.'],
- ['아네모네','','','','앗, 눈이 마주쳤어.','우리, 이따 같이 풀어 보자!','…나까지 포장될 줄은 몰랐는데.'],
- ['트리거','','','','뛰어!','봤지? 이 정도는 쉽다니까.','야, 웃지 말고 좀 풀어 봐!'],
- ['라엘','','','','…네가 해봐.','자, 받아.','이런 취미가 있을 줄은 몰랐는데.'],
- ['바엘','','','','쯧, 귀찮게 됐군.','하나 더 가져갈까?','내가 묶이는 건 또 처음이군.']
+ ['압그룬트','...들켰군.','끝났나? 돌아가지.','...구경은 끝났나?'],
+ ['톡신','아, 한 번만 봐주라.','이거 열어봐도 돼?','잠깐, 얘 점점 조이는데?'],
+ ['어비스','...철수. 지체하지 마십시오.','샘플이 탐내는 것이라니, 궁금해졌습니다.','당신의 반응이 흥미롭군요. 무슨 생각을 하고 있습니까?'],
+ ['캐스크','뭐야~ 퀘스트 실패야?','오오오! 이게 바로 전설로만 전해지는 초 레어템?!','으악! 트, 트랩 발동!! 보지만 말고 도와줘!!!'],
+ ['슬릿','쯧, 기다려봐. 한 번 더 해보게.','......이렇게 작은게 가지고 싶었다고?','읍! 으읍! 읍읍으읍!! (야! 뭐해! 도와달라고!)'],
+ ['아네모네','앗, 죄송해요... 이게 아니었나 봐요.','저, 저 주시는 거라고요? 감사해요. 기뻐요...','저기... 도... 도와주시겠어요?'],
+ ['트리거','역시... 죄, 죄송해요...','푸흐흐. 이게 가지고 싶으셨어요? 자, 선물.','아 씨...! 뭐야 이거! 풀어! 풀라고!'],
+ ['라엘','됐죠. 이제 돌아가겠습니다.','...예쁘, 아. 아닙니다. 끝났습니까?','하! 이래서 오고 싶지 않았는데! 구경났습니까?! 당장 안 풀어요?!'],
+ ['바엘','쯧, 귀찮게 됐군.','하나 더 가져갈까?','내가 묶이는 건 또 처음이군.']
 ]
 const codes=Array.from({length:1000},(_,i)=>String(i).padStart(3,'0')).filter(x=>new Set(x).size===3)
 function draw(){
@@ -58,14 +85,14 @@ function draw(){
  return codes[v[0]%codes.length]
 }
 const opening={
- 압그룬트:'내가 망을 보지. 자네는 금고를 맡게.',
+ 압그룬트:'이건가? 자네가 날 여기로 데리고 온 이유가.',
  톡신:'산타한테도 비밀로 할 거지? 나한테도 하나 줘.',
- 어비스:'쉿. 방금 위층에서 발소리 들렸어.',
- 캐스크:'딱 열 번이네. 이 정도면 튜토리얼이지.',
- 슬릿:'…저 빨간 리본, 아까부터 움직이는데.',
- 아네모네:'저기, 맨 위에 노란 꽃 달린 거! 저게 갖고 싶어.',
- 트리거:'세 자리? 그냥 쏴서 열면 안 돼?',
- 라엘:'…내가 왜 망까지 봐줘야 하는데.',
+ 어비스:'소리를 낮추십시오. 멀긴 하지만, 인기척이 있군요.',
+ 캐스크:'금고 오픈 퀘스트 시작! 버프 들어간다. 필살! 애니 오프닝 100곡 메들리!!!',
+ 슬릿:'이거 열어야 한다고? ...내가?',
+ 아네모네:'흐음... 어떻게 해야 열릴까요?',
+ 트리거:'제가 열 수 있을까요...?',
+ 라엘:'...하. 겨우 이런 장난에 동참해달라고 부른 겁니까?',
  바엘:'들키면? 글쎄, 산타도 묶어 두지 뭐.'
 }
 const promptText='함께 선물을 훔칠 인물을 골라주세요!'
@@ -88,7 +115,16 @@ const idleStyle=`<style>
 .shade{transform-origin:480px 385px;animation:shadow 4.6s infinite ease-in-out}
 .bow{transform-origin:480px 207px;animation:flutter 4.6s infinite ease-in-out}
 .tail{transform-origin:480px 212px;animation:wave 4.6s infinite ease-in-out}
-.tip{transform-origin:546px 232px;animation:wave 4.6s .085s infinite ease-in-out}
+.glint{opacity:0;animation:sweep 6.5s linear infinite}
+@keyframes sweep{
+ 0%,40%,100%{opacity:0}
+ 4%,36%{opacity:.016}
+ 8%,32%{opacity:.07}
+ 12%,28%{opacity:.24}
+ 16%,24%{opacity:.63}
+ 18%,22%{opacity:.87}
+ 20%{opacity:1}
+}
 @keyframes hop{
  0%,14%,28%,42%,76%,100%{transform:none}
  19%{transform:rotate(-3deg) scale(1.05,.94)}
@@ -106,27 +142,42 @@ const idleStyle=`<style>
 @keyframes shadow{0%,49%,75%,100%{transform:none;opacity:.5}58%{transform:scale(.62,.68);opacity:.2}66%{transform:scale(1.12,1);opacity:.58}}
 @keyframes flutter{0%,14%,28%,42%,76%,100%{transform:none}21%,35%{transform:rotate(6deg)}25%,39%{transform:rotate(-5deg)}50%,54%{transform:scale(1.08,.72)}61%{transform:scale(.96,1.14)}67%{transform:scale(1.15,.62)}71%{transform:scale(.96,1.1)}}
 @keyframes wave{0%,14%,29%,43%,82%,100%{transform:none}21%,35%{transform:rotate(9deg)}25%,39%{transform:rotate(-8deg)}49%{transform:rotate(-8deg)}54%{transform:rotate(22deg)}59%{transform:rotate(8deg)}65%{transform:rotate(-30deg)}70%{transform:rotate(19deg)}74%{transform:rotate(-9deg)}78%{transform:rotate(5deg)}}
-@media(prefers-reduced-motion:reduce){.parcel,.shade,.bow,.tail,.tip{animation:none}}
+@media(prefers-reduced-motion:reduce){.parcel,.shade,.bow,.tail,.glint{animation:none}.glint{opacity:.22}}
 </style>`
 const tails=[false,true].map(mirror=>`<g transform="${mirror?'translate(960 0) scale(-1 1)':'translate(0 0)'}"><g class="tail">
-<path d="M480 206 Q517 197 552 225 L542 242 Q510 215 480 219Z" fill="#ffdb81"/>
-<path class="tip" d="M540 238 Q565 258 605 264 L591 246 609 238 Q570 240 551 224 Q535 222 540 238" fill="#f5bb54"/>
+<path fill="#ffdb81" d="M480 202 C536 202 549 240 610 240 L597 250 L610 260 C543 260 530 222 480 222 Z"/>
 </g></g>`).join('')+'<rect x="457" y="193" width="46" height="36" rx="13" fill="#ffe3a0"/>'
+// Only the ornaments change opacity. Equal x + 0.68y gives a / shaped wavefront.
+const phase=(x,y)=>((x+.68*y)/315).toFixed(4)
+const glints=`<defs><radialGradient id="starHalo"><stop stop-color="#fff7cb" stop-opacity=".68"/><stop offset=".36" stop-color="#ffd985" stop-opacity=".23"/><stop offset="1" stop-color="#ffdd98" stop-opacity="0"/></radialGradient></defs>`+
+Array.from({length:72},(_,i)=>{
+ const x=41+82*(i%12),y=41+82*Math.floor(i/12)
+ if((y<70&&x>300&&x<660)||(y>425&&y<480))return ""
+ return `<g class="glint" style="animation-delay:${phase(x,y)}s" transform="translate(${x} ${y})">
+ <circle r="15" fill="url(#starHalo)"/>
+ <path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#ffe7ad"/>
+ <circle r="1.9" fill="#fffef2"/></g>
+ <circle class="glint" style="animation-delay:${phase(x-41,y+41)}s" cx="${x-41}" cy="${y+41}" r="1.6" fill="#fff4d4"/>`
+}).join('')
 function card(){
  const selecting=who<0
- const name=selecting?promptText:cast[who][0],url=selecting?'':cast[who][state+1]
+ const name=selecting?promptText:cast[who][0],url=selecting?'':imageURL(name,state)
  $('tag').hidden=selecting
+ if(done){
+  $('save').href=imageURL(name,state,true)
+  $('save').download=name+'_'+['실패','성공','대성공'][state]+'.png'
+ }else $('save').removeAttribute('href')
  $('tag').textContent=name+' · '+['잠금 해제 중','선물 획득','리본 트랩'][state]
  if(done&&!state)$('tag').textContent=name+' · 발각!'
  const scene=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1920" height="1080">
- <defs><radialGradient id="g"><stop stop-color="#b63543"/><stop offset="1" stop-color="#621022"/></radialGradient><pattern id="dots" width="82" height="82" patternUnits="userSpaceOnUse"><path d="M41 35l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z" fill="#fce0a4"/><circle r="2" fill="white"/></pattern></defs>
- <rect width="960" height="540" fill="url(#g)"/><rect width="960" height="540" fill="url(#dots)" opacity=".5"/><rect x="15" y="15" width="930" height="510" rx="20" fill="none" stroke="#edc988" stroke-width="2"/>
- ${[0,1].map(i=>`<g transform="translate(${i*960},0) scale(${i?-1:1},1)"><path d="M0 0H350Q190 50 0 225" fill="#0e342b"/>${Array.from({length:12},(_,j)=>`<path transform="translate(${j*26} ${152-j*16}) rotate(-30)" d="M-50 0L20 -75 0 -9 70 17 0 9Z" fill="${j%2?'#18543f':'#247053'}"/>`).join('')}<path d="M113 0V175M221 0V95" stroke="#ffd595" stroke-width="3"/><circle cx="113" cy="199" r="31" fill="#d49a48"/><circle cx="221" cy="111" r="20" fill="#fcdfa3"/><circle cx="103" cy="186" r="8" fill="#fff4d2"/></g>`).join('')}
+ <defs><radialGradient id="g"><stop stop-color="#494240"/><stop offset="1" stop-color="#1b191a"/></radialGradient><pattern id="dots" width="82" height="82" patternUnits="userSpaceOnUse"><path d="M41 35l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z" fill="#fce0a4"/><circle r="2" fill="white"/></pattern></defs>
+ <rect width="960" height="540" fill="url(#g)"/>${selecting?glints:'<rect width="960" height="540" fill="url(#dots)" opacity=".5"/>'}<rect x="15" y="15" width="930" height="510" rx="20" fill="none" stroke="#d9b878" stroke-width="2"/>
+ ${[0,1].map(i=>`<g transform="translate(${i*960},0) scale(${i?-1:1},1)"><path d="M0 0H350Q190 50 0 225" fill="#0e342b"/>${Array.from({length:12},(_,j)=>`<path transform="translate(${j*26} ${152-j*16}) rotate(-30)" d="M-50 0L20 -75 0 -9 70 17 0 9Z" fill="${j%2?'#18543f':'#247053'}"/>`).join('')}<path d="M113 0V175M221 0V95" stroke="#ffd595" stroke-width="3"/><circle cx="113" cy="199" r="31" fill="#d49a48"/><circle cx="221" cy="111" r="20" fill="#fcdfa3"/><circle cx="${i?123:103}" cy="186" r="8" fill="#fff4d2"/></g>`).join('')}
  <text x="480" y="${selecting?58:85}" fill="#ffe5ac" text-anchor="middle" font-size="23" letter-spacing="7" font-family="Georgia">${selecting?'MERRY CHRISTMAS':'CHRISTMAS • 0'+(who+1)}</text>
  ${selecting?idleStyle:''}
- <ellipse class="shade" cx="480" cy="385"  rx="164" ry="15" fill="#410b19" opacity=".5"/>
- <g class="parcel"><rect x="367" y="235" width="226" height="145" rx="10" fill="#175241"/><rect x="457" y="245" width="46" height="135" fill="#e8b059"/>
- <g transform="${state===1?'rotate(-14 365 210) translate(0 -28)':''}"><rect x="350" y="207" width="260" height="52" rx="8" fill="#26765c"/><g class="bow"><path d="M480 208C287 201 416 56 480 208C544 56 673 201 480 208" fill="none" stroke="#ffcf74" stroke-width="22"/></g><rect x="454" y="201" width="52" height="58" rx="6" fill="#ffdb86"/></g>
+ <ellipse class="shade" cx="480" cy="385"  rx="164" ry="15" fill="#291319" opacity=".5"/>
+ <g class="parcel"><rect x="367" y="235" width="226" height="145" rx="10" fill="#9b1834"/><rect x="457" y="245" width="46" height="135" fill="#e8b059"/>
+ <g transform="${state===1?'rotate(-14 365 210) translate(0 -28)':''}"><rect x="350" y="207" width="260" height="52" rx="8" fill="#c33548"/><g class="bow"><path d="M480 208C287 201 416 56 480 208C544 56 673 201 480 208" fill="none" stroke="#ffcf74" stroke-width="22"/></g><rect x="454" y="201" width="52" height="58" rx="6" fill="#ffdb86"/></g>
  ${state===2?'<path d="M0 344Q145 60 480 315T960 246M0 216Q139 515 480 302T960 320" stroke="#ffcc66" stroke-width="26" fill="none"/>':''}
  ${selecting?tails:''}</g>
  ${selecting?'<path d="M160 455H86m714 0h74" stroke="#eecc84" stroke-width="2"/><path d="M174 442l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM786 442l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#ffe5a2"/>':''}
@@ -159,9 +210,9 @@ function submit(){
  const row=document.createElement('div');row.innerHTML=String(count).padStart(2,'0')+' · '+guess+' <b>'+(s+b?s+'S '+b+'B':'OUT')+'</b>';$('log').prepend(row)
  guess=''
  if(s===3||count===10){
- done=true;state=s===3?(count<=4?2:1):0
+ done=true;state=s===3?(count<=6?2:1):0
  $('title').textContent=['실패','성공','대성공'][state]
- $('dialogueText').textContent=cast[who][state+4]
+ $('dialogueText').textContent=cast[who][state+1]
  $('play').hidden=true;$('finish').hidden=false;$('notice').textContent=['들켰어! 정답은 '+answer,'선물을 훔쳤어!','트랩 발동! 리본에 꽁꽁 묶였어!'][state];card()
  if(state===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<42;i++){
  let e=document.createElement('span');e.textContent=i%6?'✦':'🎀';e.style.cssText='position:fixed;top:35%;left:50%;pointer-events:none;z-index:5;color:gold;font-size:24px';document.body.append(e)
@@ -177,16 +228,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Backspace')$('erase').click()
  if(e.key==='Enter'&&guess.length===3){e.preventDefault();submit()}
 })
-$('save').onclick=async()=>{
- const art=$('art'),url=art.src,name=cast[who][0]+'_'+$('title').textContent
- try{
- let blob,ext='png'
- if(url===preview){
- await art.decode();const c=document.createElement('canvas');c.width=1920;c.height=1080;c.getContext('2d').drawImage(art,0,0,c.width,c.height);blob=await new Promise(ok=>c.toBlob(ok))
- }else{const r=await fetch(url);if(!r.ok)throw Error();blob=await r.blob();ext=blob.type.split('/')[1]||'png'}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- }catch{const a=document.createElement('a');a.target='_blank';a.href=url;a.textContent='원본을 열어 직접 저장하기';$('notice').replaceChildren(a)}
-}
 const music=$('music');music.volume=.3
 $('bgm-volume').oninput=e=>music.volume=e.target.value/100
 const toggle=$('bgm-toggle'),statusLine=$('bgm-status')
